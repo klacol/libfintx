@@ -112,7 +112,7 @@ namespace libfintx.Sepa
                             "<ChrgBr>SLEV</ChrgBr>" +
                             "<DrctDbtTxInf>" +
                                 "<PmtId>" +
-                                    "<EndToEndId>" + (string.IsNullOrWhiteSpace(EndToEndId) ? "NOTPROVIDED" : SepaHelper.Escape(EndToEndId)) + "</EndToEndId>" +
+                                    "<EndToEndId>" + (string.IsNullOrWhiteSpace(EndToEndId) ? "NOTPROVIDED" : SepaHelper.ValidateEndToEndId(EndToEndId)) + "</EndToEndId>" +
                                 "</PmtId>" +
                                 "<InstdAmt Ccy=\"EUR\">" + Amount_ + "</InstdAmt>" +
                                 "<DrctDbtTx>" +
@@ -233,7 +233,7 @@ namespace libfintx.Sepa
                 var Amount__ = transaction.Amount.ToString(CultureInfo.InvariantCulture);
 
                 string Message_ = "<PmtId>" +
-                    "<EndToEndId>" + (string.IsNullOrWhiteSpace(transaction.EndToEndId) ? "NOTPROVIDED" : SepaHelper.Escape(transaction.EndToEndId)) + "</EndToEndId>" +
+                    "<EndToEndId>" + (string.IsNullOrWhiteSpace(transaction.EndToEndId) ? "NOTPROVIDED" : SepaHelper.ValidateEndToEndId(transaction.EndToEndId)) + "</EndToEndId>" +
                     "</PmtId>" +
                     "<InstdAmt Ccy=\"EUR\">" + Amount__ + "</InstdAmt>" +
                     "<DrctDbtTx>" +
