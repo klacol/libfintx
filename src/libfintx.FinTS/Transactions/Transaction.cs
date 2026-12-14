@@ -112,9 +112,9 @@ namespace libfintx.FinTS
         }
 
         public static async Task<String> HKDSE(FinTsClient client, string Payer, string PayerIBAN, string PayerBIC, decimal Amount, string Usage,
-            DateTime SettlementDate, string MandateNumber, DateTime MandateDate, string CeditorIDNumber)
+            DateTime SettlementDate, string MandateNumber, DateTime MandateDate, string CeditorIDNumber, string EndToEndId = null)
         {
-            return await Init_HKDSE(client, Payer, PayerIBAN, PayerBIC, Amount, Usage, SettlementDate, MandateNumber, MandateDate, CeditorIDNumber);
+            return await Init_HKDSE(client, Payer, PayerIBAN, PayerBIC, Amount, Usage, SettlementDate, MandateNumber, MandateDate, CeditorIDNumber, EndToEndId);
         }
 
         public static async Task<String> HKDME(FinTsClient client, DateTime SettlementDate, List<Pain00800202CcData> PainData, string NumberofTransactions, decimal TotalAmount)

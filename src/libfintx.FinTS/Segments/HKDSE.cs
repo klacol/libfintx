@@ -39,7 +39,7 @@ namespace libfintx.FinTS
         /// </summary>
         public static async Task<String> Init_HKDSE(FinTsClient client, string Payer, string PayerIBAN,
             string PayerBIC, decimal Amount, string Usage, DateTime SettlementDate, string MandateNumber,
-            DateTime MandateDate, string CreditorIDNumber)
+            DateTime MandateDate, string CreditorIDNumber, string EndToEndId = null)
         {
             client.Logger.LogInformation("Starting job HKDSE: Collect money");
 
@@ -64,7 +64,7 @@ namespace libfintx.FinTS
 
             var message = pain00800202.Create(connectionDetails.AccountHolder, connectionDetails.Iban,
                 connectionDetails.Bic, Payer, PayerIBAN, PayerBIC, Amount, Usage, SettlementDate, MandateNumber,
-                MandateDate, CreditorIDNumber);
+                MandateDate, CreditorIDNumber, EndToEndId);
 
             segments = segments.Replace("@@", "@" + (message.Length - 1) + "@") + message;
 

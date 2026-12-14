@@ -33,5 +33,11 @@ namespace libfintx.Sepa
         public string MandateNumber { get; set; }
         public string MandateDate { get; set; }
         public string CeditorIdNumber { get; set; }
+
+        /// <summary>
+        /// End-to-end reference of this collection (max. 35 characters). Without it the bank
+        /// assigns its own reference and the caller can no longer match the statement entry.
+        /// </summary>
+        public string EndToEndId { get; set; }
     }
 }

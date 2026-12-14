@@ -292,7 +292,7 @@ namespace libfintx.FinTS
         /// </returns>
         public async Task<HBCIDialogResult> Collect(TANDialog tanDialog, string payerName, string payerIBAN, string payerBIC,
             decimal amount, string purpose, DateTime settlementDate, string mandateNumber, DateTime mandateDate, string creditorIdNumber,
-            string hirms)
+            string hirms, string endToEndId = null)
         {
             var result = await InitializeConnection();
             if (result.HasError)
@@ -307,7 +307,7 @@ namespace libfintx.FinTS
             if (!string.IsNullOrEmpty(hirms))
                 HIRMS = hirms;
 
-            string BankCode = await Transaction.HKDSE(this, payerName, payerIBAN, payerBIC, amount, purpose, settlementDate, mandateNumber, mandateDate, creditorIdNumber);
+            string BankCode = await Transaction.HKDSE(this, payerName, payerIBAN, payerBIC, amount, purpose, settlementDate, mandateNumber, mandateDate, creditorIdNumber, endToEndId);
             result = new HBCIDialogResult(Parse_BankCode(BankCode), BankCode);
             if (result.HasError)
                 return result;

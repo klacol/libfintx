@@ -48,7 +48,7 @@ namespace libfintx.Sepa
         /// <param name="MandateDate"></param>
         /// <param name="CeditorIDNumber"></param>
         /// <returns></returns>
-        public static string Create(string Accountholder, string AccountholderIBAN, string AccountholderBIC, string Payer, string PayerIBAN, string PayerBIC, decimal Amount, string Usage, DateTime SettlementDate, string MandateNumber, DateTime MandateDate, string CeditorIDNumber)
+        public static string Create(string Accountholder, string AccountholderIBAN, string AccountholderBIC, string Payer, string PayerIBAN, string PayerBIC, decimal Amount, string Usage, DateTime SettlementDate, string MandateNumber, DateTime MandateDate, string CeditorIDNumber, string EndToEndId = null)
         {
             var RndNr = Guid.NewGuid().ToString();
 
@@ -112,7 +112,7 @@ namespace libfintx.Sepa
                             "<ChrgBr>SLEV</ChrgBr>" +
                             "<DrctDbtTxInf>" +
                                 "<PmtId>" +
-                                    "<EndToEndId>NOTPROVIDED</EndToEndId>" +
+                                    "<EndToEndId>" + (string.IsNullOrWhiteSpace(EndToEndId) ? "NOTPROVIDED" : SepaHelper.Escape(EndToEndId)) + "</EndToEndId>" +
                                 "</PmtId>" +
                                 "<InstdAmt Ccy=\"EUR\">" + Amount_ + "</InstdAmt>" +
                                 "<DrctDbtTx>" +
@@ -233,7 +233,7 @@ namespace libfintx.Sepa
                 var Amount__ = transaction.Amount.ToString(CultureInfo.InvariantCulture);
 
                 string Message_ = "<PmtId>" +
-                    "<EndToEndId>NOTPROVIDED</EndToEndId>" +
+                    "<EndToEndId>" + (string.IsNullOrWhiteSpace(transaction.EndToEndId) ? "NOTPROVIDED" : SepaHelper.Escape(transaction.EndToEndId)) + "</EndToEndId>" +
                     "</PmtId>" +
                     "<InstdAmt Ccy=\"EUR\">" + Amount__ + "</InstdAmt>" +
                     "<DrctDbtTx>" +
