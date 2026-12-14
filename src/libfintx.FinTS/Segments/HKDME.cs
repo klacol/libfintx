@@ -57,7 +57,7 @@ namespace libfintx.FinTS
             sb.Append(connectionDetails.Bic);
             sb.Append(sEG.Delimiter);
             sb.Append(sEG.Delimiter);
-            sb.Append("+urn?:iso?:std?:iso?:20022?:tech?:xsd?:pain.008.002.02+@@");
+            sb.Append("+" + DirectDebitFormat.Urn(client) + "+@@");
             string segments = sEG.toSEG(new SEG_DATA
             {
                 Header = "HKDME",
@@ -68,8 +68,11 @@ namespace libfintx.FinTS
             });
             //string segments = "HKDME:" + client.SEGNUM + ":1+" + connectionDetails.Iban + ":" + connectionDetails.Bic + "++" + "+urn?:iso?:std?:iso?:20022?:tech?:xsd?:pain.008.002.02+@@";
 
-            var message = pain00800202.Create(connectionDetails.AccountHolder, connectionDetails.Iban,
-                connectionDetails.Bic, SettlementDate, PainData, NumberofTransactions, TotalAmount);
+            var message = DirectDebitFormat.UsesIsoFormat(client)
+                ? pain00800102.Create(connectionDetails.AccountHolder, connectionDetails.Iban,
+                    connectionDetails.Bic, SettlementDate, PainData, NumberofTransactions, TotalAmount)
+                : pain00800202.Create(connectionDetails.AccountHolder, connectionDetails.Iban,
+                    connectionDetails.Bic, SettlementDate, PainData, NumberofTransactions, TotalAmount);
 
             segments = segments.Replace("@@", "@" + (message.Length - 1) + "@") + message;
 

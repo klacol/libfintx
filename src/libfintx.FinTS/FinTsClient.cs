@@ -88,6 +88,7 @@ namespace libfintx.FinTS
         internal string HITAN { get; set; }
         internal int HISPAS { get; set; }
         internal int HISPAS_Pain { get; set; }
+        internal int HISPAS_Pain008 { get; set; }
         internal bool HISPAS_AccountNationalAllowed { get; set; }
 
         /// <summary>

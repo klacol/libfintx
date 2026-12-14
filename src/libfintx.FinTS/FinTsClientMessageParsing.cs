@@ -334,6 +334,14 @@ public partial class FinTsClient
                 if (this.HISPAS_Pain == 0)
                     this.HISPAS_Pain = 3; // -> Fallback. Most banks accept the newest pain version
 
+                if (hispas.Payload.Contains("pain.008.001.02"))
+                    this.HISPAS_Pain008 = 1;
+                else if (hispas.Payload.Contains("pain.008.002.02"))
+                    this.HISPAS_Pain008 = 2;
+
+                if (this.HISPAS_Pain008 == 0)
+                    this.HISPAS_Pain008 = 2; // -> Rueckfall: bisheriges Format (DK-Variante)
+
                 this.HISPAS_AccountNationalAllowed = hispas.IsAccountNationalAllowed;
             }
         }
